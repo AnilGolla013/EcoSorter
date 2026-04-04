@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>EcoSorter</title>
+</head>
+<body>
+    <h1>EcoSorter - Waste Classification</h1>
+
+    <form method="POST" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <button type="submit">Predict</button>
+    </form>
+
+    {% if prediction %}
+        <h2>Prediction: {{ prediction }}</h2>
+        <h3>Confidence: {{ confidence }}%</h3>
+        <h3>Suggestion: {{ suggestion }}</h3>
+        <img src="{{ image_path }}" width="250">
+    {% endif %}
+</body>
+</html>
